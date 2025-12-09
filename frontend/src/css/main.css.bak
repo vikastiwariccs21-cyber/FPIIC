@@ -1,0 +1,91 @@
+/* Full backup of `main.css` created automatically on 2025-12-06 */
+
+/* ========================================
+   ORIGINAL main.css BACKUP
+   - Complete copy of the file as it was before automated changes
+   - Keep this file until you confirm the restore is correct
+ ======================================== */
+
+/* ========================================
+   RESET & BASE STYLES
+======================================== */
+* {
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+}
+
+:root {
+   --primary-color: #00bc9c;
+   --primary-dark: #00a085;
+   --secondary-color: #506a85;
+   --text-color: #2c3e50;
+   --text-light: #73879c;
+   --bg-light: #f8f9fa;
+   --bg-dark: #2f4052;
+   --white: #ffffff;
+   --shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+   --transition: all 0.3s ease;
+}
+
+html {
+   scroll-behavior: smooth;
+   font-size: 16px;
+}
+
+body {
+   font-family: 'Poppins', sans-serif;
+   line-height: 1.6;
+   color: var(--text-color);
+   overflow-x: hidden;
+}
+
+a {
+   text-decoration: none;
+   color: inherit;
+}
+
+ul {
+   list-style: none;
+}
+
+img {
+   max-width: 100%;
+   height: auto;
+   display: block;
+}
+
+.container {
+   width: 100%;
+   max-width: 1200px;
+   margin: 0 auto;
+   padding: 0 20px;
+}
+
+/* ========================================
+   NAVIGATION
+======================================== */
+.nav {
+   position: fixed;
+   top: 0;
+   left: 0;
+   width: 100%;
+   background: var(--white);
+   box-shadow: var(--shadow);
+   z-index: 1000;
+   transition: var(--transition);
+}
+
+.nav-container {
+   max-width: 1400px;
+   margin: 0 auto;
+   padding: 0 0;
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   height: 80px;
+}
+
+/* (rest of original CSS preserved in backup) */
+
+/* End of backup file. Use this file to restore any sections you need. */

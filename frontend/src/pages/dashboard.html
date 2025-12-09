@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - FPIIC BEML</title>
+    <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1>FPIIC BEML</h1>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="dashboard.html" class="nav-link active">Dashboard</a></li>
+                <li><a href="#" class="nav-link" id="logoutBtn">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="dashboard-container">
+        <div class="dashboard-content">
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <h2>Welcome to Your Dashboard</h2>
+                <p id="userGreeting">Loading...</p>
+            </div>
+
+            <!-- User Profile Card -->
+            <div class="card user-profile-card">
+                <h3>User Information</h3>
+                <div class="profile-info">
+                    <div class="info-item">
+                        <label>Email:</label>
+                        <p id="userEmail">-</p>
+                    </div>
+                    <div class="info-item">
+                        <label>User ID:</label>
+                        <p id="userId">-</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Account Status:</label>
+                        <p id="userStatus">-</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Member Since:</label>
+                        <p id="memberSince">-</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics Section -->
+            <div class="stats-section">
+                <div class="stat-card">
+                    <div class="stat-value">1</div>
+                    <div class="stat-label">Active Session</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="sessionTime">0h</div>
+                    <div class="stat-label">Session Duration</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">Secure</div>
+                    <div class="stat-label">JWT Authentication</div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card actions-card">
+                <h3>Quick Actions</h3>
+                <div class="actions-grid">
+                    <button class="btn btn-primary" id="refreshBtn">Refresh Profile</button>
+                    <button class="btn btn-secondary" id="changePasswordBtn">Change Password</button>
+                </div>
+            </div>
+
+            <!-- System Information -->
+            <div class="card system-info-card">
+                <h3>System Information</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>Project:</label>
+                        <p>FPIIC BEML Authentication System</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Version:</label>
+                        <p>1.0</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Database:</label>
+                        <p>MySQL (XAMPP)</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Backend:</label>
+                        <p>FastAPI</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div class="modal" id="errorModal">
+        <div class="modal-content">
+            <span class="modal-close" id="closeError">&times;</span>
+            <h3>Error</h3>
+            <p id="errorMessage"></p>
+            <button class="btn btn-primary" id="errorOkBtn">OK</button>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <span class="modal-close" id="closeSuccess">&times;</span>
+            <h3>Success</h3>
+            <p id="successMessage"></p>
+            <button class="btn btn-primary" id="successOkBtn">OK</button>
+        </div>
+    </div>
+
+    <script type="module" src="../js/dashboard.js"></script>
+    <script type="module" src="../js/script.js"></script>
+</body>
+</html>

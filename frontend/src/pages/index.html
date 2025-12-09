@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FPIIC Dev - BEML Limited</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">
+                <img src="images/logo.png" alt="FPIIC Logo" class="logo-img">
+                <span class="logo-text">FPIIC BEML</span>
+            </a>
+            <button class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="../src/pages/index.html" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About Us</a></li>
+                <li><a href="#products" class="nav-link">Products</a></li>
+                <li><a href="#login" class="nav-link nav-btn">Login / Sign Up</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="images/banner.webm" type="video/webm">
+            <source src="images/banner.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span id="typewriter"></span>
+            </h1>
+            <p class="hero-text">
+                Build and showcase innovative designs, prototypes, and engineering solutions developed within BEML Limited. 
+                The FPIIC platform empowers engineers to design, visualize, and collaborate effectively using smart, AI-driven tools.
+            </p>
+            <a href="#products" class="hero-btn">Get Started Now</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">About Us</h2>
+                <p class="section-subtitle">Engineering Excellence Since Decades</p>
+            </div>
+            
+            <div class="about-content">
+                <p class="about-description">
+                    BEML is a trusted engineering powerhouse delivering advanced solutions for Defence, Mining & Construction, 
+                    and Rail & Metro sectors. With decades of expertise and a relentless drive for innovation, we build the 
+                    machines that move the nation forward.
+                </p>
+                <p class="about-description">
+                    Our products are designed to perform in the toughest environments and are crafted with precision, quality, 
+                    and pride. From armoured vehicles to earthmovers and metro coaches — we ensure India stays strong, connected, 
+                    and self-reliant.
+                </p>
+            </div>
+
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fa-regular fa-heart"></i>
+                    </div>
+                    <h3 class="feature-title">Vision</h3>
+                    <h4 class="feature-subtitle">Engineering the Nation's Future</h4>
+                    <p class="feature-text">
+                        BEML drives India's growth with innovative, world-class solutions for Defence, Mining & Construction, 
+                        and Rail & Metro sectors. With advanced technology and sustainable engineering, we pave the way for a 
+                        stronger, self-reliant India.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fa-regular fa-lightbulb"></i>
+                    </div>
+                    <h3 class="feature-title">Mission</h3>
+                    <h4 class="feature-subtitle">Driving Innovation and Excellence</h4>
+                    <p class="feature-text">
+                        We design and manufacture high-performance equipment that meets the most demanding operational environments. 
+                        Our mission is to deliver reliability, safety, and superior quality in every product we build.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fa-regular fa-star"></i>
+                    </div>
+                    <h3 class="feature-title">Core Values</h3>
+                    <h4 class="feature-subtitle">Integrity | Innovation | Nation First</h4>
+                    <p class="feature-text">
+                        Our values reflect our commitment to precision engineering, customer satisfaction, and national development. 
+                        We uphold the highest quality standards and remain dedicated to strengthening India's strategic capabilities.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Latest Works</h2>
+                <p class="section-subtitle">Innovation in Action</p>
+            </div>
+
+            <div class="products-grid">
+                <div class="product-card product-large">
+                    <img src="images/check_items_img-one.jpg" alt="Vehicle Dynamics" class="product-img">
+                    <div class="product-content">
+                        <h3 class="product-title">Vehicle Dynamics Calculation</h3>
+                        <p class="product-text">
+                            Advanced tool for vehicle specifications, engine, brake, tire and road data analysis. 
+                            Generates comprehensive outputs including braking performance, acceleration profile, and stability metrics.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="product-card product-large">
+                    <img src="images/check_items_img-two.jpg" alt="AI Material Selection" class="product-img">
+                    <div class="product-content">
+                        <h3 class="product-title">AI-Based Material Selection Tool</h3>
+                        <p class="product-text">
+                            Intelligent system using AI to analyze mechanical, thermal, chemical, and magnetic properties. 
+                            Recommends optimal materials for Defence, Mining, and Construction applications.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="product-card product-small">
+                    <img src="images/check_sm_img-one.jpg" alt="Project 1" class="product-img">
+                </div>
+
+                <div class="product-card product-small">
+                    <img src="images/check_sm_img-tow.jpg" alt="Project 2" class="product-img">
+                </div>
+
+                <div class="product-card product-small">
+                    <img src="images/check_sm_img-three.jpg" alt="Project 3" class="product-img">
+                </div>
+
+                <div class="product-card product-small">
+                    <img src="images/check_sm_img-four.jpg" alt="Project 4" class="product-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-content">
+                <h2 class="contact-title">We Are Here to Support You</h2>
+                <p class="contact-text">
+                    Your ideas, feedback, and collaboration help us grow stronger. Reach out whenever you need assistance 
+                    or want to contribute to new innovations within BEML.
+                </p>
+                <a href="#login" class="contact-btn">Connect With Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3 class="footer-title">Who We Are</h3>
+                    <img src="images/footer_logo.png" alt="BEML Logo" class="footer-logo">
+                    <p class="footer-text">
+                        BEML Limited is a leading manufacturer of Defence, Mining, Construction, and Rail & Metro equipment, 
+                        dedicated to driving India's self-reliance in critical sectors.
+                    </p>
+                    <a href="#about" class="footer-link">
+                        More About Us <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="footer-col">
+                    <h3 class="footer-title">Latest Works</h3>
+                    <div class="footer-gallery">
+                        <img src="images/footer_items_img-one.jpg" alt="Work 1">
+                        <img src="images/footer_items_img-tow.jpg" alt="Work 2">
+                        <img src="images/footer_items_img-three.jpg" alt="Work 3">
+                        <img src="images/footer_items_img-four.jpg" alt="Work 4">
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3 class="footer-title">Contact Us</h3>
+                    <p class="footer-text">
+                        Whether you have an idea, a query, or need guidance — we are just a message away.
+                    </p>
+                    <ul class="footer-contact">
+                        <li><i class="fa-solid fa-location-dot"></i> BEML Limited — Bengaluru</li>
+                        <li><i class="fa-solid fa-phone"></i> +91 0000 000 000</li>
+                        <li><i class="fa-solid fa-envelope"></i> fpiic.support@beml.co.in</li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3 class="footer-title">Stay Updated</h3>
+                    <p class="footer-text">Latest Innovations. Trusted Progress.</p>
+                    <form class="footer-form">
+                        <input type="email" placeholder="Enter your email" class="footer-input">
+                        <button type="submit" class="footer-submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 BEML Limited. All rights reserved | <a href="https://www.bemlindia.in/" target="_blank">BEML Limited</a></p>
+                <div class="footer-menu">
+                    <a href="#home">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#products">Products</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="login" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2 class="modal-title">Login / Sign Up</h2>
+            <p class="modal-text">Access your FPIIC account to manage projects and collaborate with the team.</p>
+            <button class="modal-btn">Coming Soon</button>
+        </div>
+    </div>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>Y
