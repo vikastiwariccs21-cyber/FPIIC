@@ -158,7 +158,7 @@ export function requireAuth() {
 // ============================================
 // LOGIN FORM HANDLER
 // ============================================
-const loginForm = document.getElementById('loginForm');
+const loginForm = document.getElementById('loginFormEl');
 if (loginForm) {
     loginForm.addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -182,7 +182,7 @@ if (loginForm) {
 // ============================================
 // SIGNUP FORM HANDLER
 // ============================================
-const signupForm = document.getElementById('signupForm');
+const signupForm = document.getElementById('signupFormEl');
 if (signupForm) {
     signupForm.addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -207,7 +207,8 @@ if (signupForm) {
             await signup(email, password);
             showSuccess('Account created successfully! Redirecting to login...');
             setTimeout(() => {
-                window.location.href = 'login.html';
+                // Switch to login tab after signup
+                document.getElementById('login').click();
             }, 2000);
         } catch (error) {
             console.error('Signup failed:', error);
