@@ -4,28 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login & Register - FPIIC BEML</title>
-    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/auth.css">
 </head>
-<body class="auth-page">
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="navbar-container">
-            <div class="navbar-brand">
-                <h1>FPIIC BEML</h1>
-            </div>
-            <button class="nav-toggle" id="navToggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="index.html" class="nav-link">Home</a></li>
-                <li><a href="auth.html" class="nav-link active">Auth</a></li>
-            </ul>
-        </div>
-    </nav>
+<body>
+    <!-- Header -->
+    <div class="auth-header">
+        <h1 class="auth-title">BEML FPIIC</h1>
+        <p class="auth-subtitle-text">Engineering Excellence Platform</p>
+    </div>
 
-    <!-- Login & Register Wrapper -->
     <div class="wrapper">
         <div class="title-text">
             <div class="title login">Login Form</div>
@@ -40,79 +27,38 @@
                 <div class="slider-tab"></div>
             </div>
             <div class="form-inner">
-                <!-- Login Form -->
                 <form class="login" id="loginFormEl">
                     <div class="field">
-                        <input 
-                            type="email" 
-                            id="loginEmail" 
-                            name="email"
-                            placeholder="Email Address" 
-                            required 
-                        />
+                        <input type="email" id="loginEmail" name="email" placeholder="Email Address" required />
                     </div>
-
                     <div class="field">
-                        <input 
-                            type="password" 
-                            id="loginPassword" 
-                            name="password"
-                            placeholder="Password" 
-                            required 
-                        />
+                        <input type="password" id="loginPassword" name="password" placeholder="Password" required />
                     </div>
-
                     <div class="pass-link">
                         <a href="#">Forgot password?</a>
                     </div>
-
                     <div class="field btn">
                         <div class="btn-layer"></div>
                         <input type="submit" value="Login">
                     </div>
-
                     <div class="signup-link">
                         Don't have an account? <a href="">Sign up now</a>
                     </div>
                 </form>
-
-                <!-- Signup Form -->
                 <form class="signup" id="signupFormEl">
                     <div class="field">
-                        <input 
-                            type="email" 
-                            id="signupEmail" 
-                            name="email"
-                            placeholder="Email Address" 
-                            required 
-                        />
+                        <input type="email" id="signupEmail" name="email" placeholder="Email Address" required />
                     </div>
-
                     <div class="field">
-                        <input 
-                            type="password" 
-                            id="signupPassword" 
-                            name="password"
-                            placeholder="Password" 
-                            required 
-                        />
+                        <input type="password" id="signupPassword" name="password" placeholder="Password" required />
                     </div>
-
                     <div class="field">
-                        <input 
-                            type="password" 
-                            id="confirmPassword" 
-                            name="confirmPassword"
-                            placeholder="Confirm Password" 
-                            required 
-                        />
+                        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm Password" required />
                     </div>
-
                     <div class="field btn">
                         <div class="btn-layer"></div>
                         <input type="submit" value="Signup">
                     </div>
-
                     <div class="signup-link">
                         Already have an account? <a href="">Login now</a>
                     </div>
@@ -144,18 +90,12 @@
     <!-- Loading Spinner -->
     <div class="spinner" id="spinner"></div>
 
-    <script type="module" src="../js/auth-toggle.js"></script>
-    <script type="module">
-        // Wrap auth.js imports to handle backend unavailability
-        import('../js/auth.js').catch(err => {
-            console.warn("Auth module not available (backend may be offline):", err);
-            console.log("✅ Form toggle works without backend");
-        });
-    </script>
-    <script type="module">
-        import('../js/script.js').catch(err => {
-            console.warn("Script module not available:", err);
-        });
-    </script>
+    <!-- Home Button -->
+    <div class="home-button-container">
+        <a href="index.html" class="home-btn">← Back to Home</a>
+    </div>
+
+    <script src="../js/auth-toggle.js"></script>
+    <script type="module" src="../js/auth.js"></script>
 </body>
 </html>

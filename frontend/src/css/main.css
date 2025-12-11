@@ -672,92 +672,13 @@ img {
 
 .wrapper {
     overflow: hidden;
-    max-width: 390px;
+    max-width: 420px;
     background: #fff;
-    padding: 30px;
-    border-radius: 5px;
-    box-shadow: 0px 15px 20px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0px 15px 40px rgba(0, 0, 0, 0.15);
     margin: 0 auto;
-}
-
-.wrapper .title-text {
-    display: flex;
-    width: 200%;
-}
-
-.wrapper .title {
-    width: 50%;
-    font-size: 35px;
-    font-weight: 600;
-    text-align: center;
-    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-}
-
-.wrapper .slide-controls {
-    position: relative;
-    display: flex;
-    height: 50px;
-    width: 100%;
-    overflow: hidden;
-    margin: 30px 0 10px 0;
-    justify-content: space-between;
-    border: 1px solid lightgrey;
-    border-radius: 5px;
-}
-
-.slide-controls .slide {
-    height: 100%;
-    width: 100%;
-    color: #fff;
-    font-size: 18px;
-    font-weight: 500;
-    text-align: center;
-    line-height: 48px;
-    cursor: pointer;
-    z-index: 1;
-    transition: all 0.6s ease;
-}
-
-.slide-controls label.signup {
-    color: #000;
-}
-
-.slide-controls .slider-tab {
-    position: absolute;
-    height: 100%;
-    width: 50%;
-    left: 0;
-    z-index: 0;
-    border-radius: 5px;
-    background: -webkit-linear-gradient(left, #FBEE97, #ADEDD5);
-    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-}
-
-input[type="radio"] {
-    display: none;
-}
-
-#signup:checked ~ .slider-tab {
-    left: 50%;
-}
-
-#signup:checked ~ label.signup {
-    color: #fff;
-    cursor: default;
-    user-select: none;
-}
-
-#signup:checked ~ label.login {
-    color: #000;
-}
-
-#login:checked ~ label.signup {
-    color: #000;
-}
-
-#login:checked ~ label.login {
-    cursor: default;
-    user-select: none;
+    animation: slideUp 0.6s ease;
 }
 
 .wrapper .form-container {
@@ -768,47 +689,50 @@ input[type="radio"] {
 .form-container .form-inner {
     display: flex;
     width: 200%;
+    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 }
 
 .form-container .form-inner form {
     width: 50%;
     transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-    margin-left: 0;
-}
-
-.form-container .form-inner form.signup {
-    margin-left: 0;
+    padding: 10px 0;
 }
 
 .form-inner form .field {
-    height: 50px;
+    height: 55px;
     width: 100%;
     margin-top: 20px;
+    position: relative;
 }
 
 .form-inner form .field input {
     height: 100%;
     width: 100%;
     outline: none;
-    padding-left: 15px;
-    border-radius: 5px;
-    border: 1px solid lightgrey;
+    padding-left: 18px;
+    padding-right: 15px;
+    border-radius: 8px;
+    border: 2px solid #e0e0e0;
     border-bottom-width: 2px;
-    font-size: 17px;
+    font-size: 16px;
+    font-family: 'Raleway', sans-serif;
     transition: all 0.3s ease;
+    background: #f9f9f9;
 }
 
 .form-inner form .field input:focus {
     border-color: #12e8f0;
+    background: #ffffff;
+    box-shadow: 0 0 8px rgba(18, 232, 240, 0.2);
 }
 
 .form-inner form .field input::placeholder {
-    color: #999;
+    color: #aaa;
     transition: all 0.3s ease;
 }
 
 form .field input:focus::placeholder {
-    color: #b3b3b3;
+    color: #12e8f0;
 }
 
 .form-inner form .pass-link {
@@ -866,6 +790,69 @@ form .btn input[type="submit"] {
     font-size: 20px;
     font-weight: 500;
     cursor: pointer;
+}
+
+/* ========================================
+   TOGGLE CONTROLS STYLING
+======================================== */
+.slide-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    justify-content: center;
+    align-items: center;
+}
+
+.slide-controls input {
+    display: none;
+}
+
+.slider-tab {
+    position: absolute;
+    height: 50px;
+    width: 50px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.slide-controls input#login:checked ~ .slider-tab {
+    left: 10px;
+}
+
+.slide-controls input#signup:checked ~ .slider-tab {
+    left: 70px;
+}
+
+/* Create toggle switch style */
+.slide-controls {
+    position: relative;
+    width: 130px;
+    height: 50px;
+    background: #f0f0f0;
+    border-radius: 50px;
+    padding: 5px;
+    margin: 0 auto 30px;
+}
+
+.slider-tab {
+    position: absolute;
+    height: 40px;
+    width: 50px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50px;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    top: 5px;
+}
+
+.slide-controls input#login:checked ~ .slider-tab {
+    left: 5px;
+}
+
+.slide-controls input#signup:checked ~ .slider-tab {
+    left: 65px;
 }
 
 /* ========================================
@@ -942,7 +929,7 @@ form .btn input[type="submit"] {
    AUTH PAGE STYLES (LOGIN/SIGNUP)
 ======================================== */
 body.auth-page {
-    background: -webkit-linear-gradient(left, #9896F0, #FBC8D5) !important;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%) !important;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -950,6 +937,63 @@ body.auth-page {
     align-items: center;
     padding-top: 80px;
     font-family: 'Raleway', 'Poppins', sans-serif;
+}
+
+body.auth-page .navbar {
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+body.auth-page .navbar-brand h1 {
+    color: #667eea;
+    font-size: 1.5rem;
+}
+
+body.auth-page .navbar-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+}
+
+body.auth-page .navbar-menu {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+}
+
+body.auth-page .navbar-menu .nav-link {
+    color: #333;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+body.auth-page .navbar-menu .nav-link:hover {
+    color: #667eea;
+}
+
+body.auth-page .navbar-menu .nav-link.active {
+    color: #667eea;
+    font-weight: 700;
+}
+
+body.auth-page .nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+body.auth-page .nav-toggle span {
+    width: 25px;
+    height: 3px;
+    background: #333;
+    transition: all 0.3s ease;
 }
 
 .wrapper {
@@ -967,11 +1011,220 @@ body.auth-page {
     }
 }
 
+/* ========================================
+   AUTH FORM CONTAINER STYLES
+======================================== */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 80px);
+    padding: 40px 20px;
+}
+
+.auth-form-wrapper {
+    width: 100%;
+    max-width: 420px;
+}
+
+.auth-form {
+    background: rgba(255, 255, 255, 0.98);
+    padding: 50px 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.auth-form h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.auth-subtitle {
+    color: #888;
+    font-size: 1rem;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+    font-size: 0.95rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s ease;
+    background: #f9f9f9;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #667eea;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.form-group input::placeholder {
+    color: #bbb;
+}
+
+.form-group input:focus::placeholder {
+    color: #667eea;
+}
+
+/* ========================================
+   AUTH BUTTON STYLES
+======================================== */
+.btn-primary {
+    width: 100%;
+    padding: 14px 24px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #764ba2 0%, #f093fb 100%);
+    transition: left 0.3s ease;
+    z-index: -1;
+}
+
+.btn-primary:hover::before {
+    left: 0;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-block {
+    display: block;
+    width: 100%;
+}
+
+/* ========================================
+   AUTH FOOTER STYLES
+======================================== */
+.auth-footer {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.auth-footer p {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+.auth-footer a {
+    color: #667eea;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.auth-footer a:hover {
+    color: #764ba2;
+    text-decoration: underline;
+}
+
 /* Responsive adjustments for login/signup forms */
 @media (max-width: 500px) {
     body.auth-page {
         padding-top: 70px;
         padding-bottom: 20px;
+    }
+
+    body.auth-page .nav-toggle {
+        display: flex;
+    }
+
+    body.auth-page .navbar-menu {
+        position: fixed;
+        left: -100%;
+        top: 80px;
+        flex-direction: column;
+        background: white;
+        width: 100%;
+        text-align: center;
+        transition: left 0.3s ease;
+        gap: 20px;
+        padding: 20px 0;
+    }
+
+    body.auth-page .navbar-menu.active {
+        left: 0;
+    }
+
+    .auth-container {
+        padding: 20px 15px;
+    }
+
+    .auth-form {
+        padding: 30px 20px;
+        border-radius: 15px;
+    }
+
+    .auth-form h2 {
+        font-size: 2rem;
+        margin-bottom: 8px;
+    }
+
+    .auth-subtitle {
+        font-size: 0.9rem;
+        margin-bottom: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group input {
+        padding: 10px 14px;
+        font-size: 0.95rem;
+    }
+
+    .btn-primary {
+        padding: 12px 20px;
+        font-size: 1rem;
     }
 
     .wrapper {
@@ -983,8 +1236,23 @@ body.auth-page {
         font-size: 28px;
     }
 
-    .slide-controls .slide {
-        font-size: 16px;
+    .slide-controls {
+        width: 110px !important;
+        height: 45px !important;
+    }
+
+    .slider-tab {
+        height: 35px !important;
+        width: 45px !important;
+        top: 5px !important;
+    }
+
+    .slide-controls input#login:checked ~ .slider-tab {
+        left: 5px !important;
+    }
+
+    .slide-controls input#signup:checked ~ .slider-tab {
+        left: 55px !important;
     }
 
     .form-inner form .field {
