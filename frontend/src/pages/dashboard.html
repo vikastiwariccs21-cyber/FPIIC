@@ -5,28 +5,90 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - FPIIC BEML</title>
     <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="navbar-container">
+<body class="dashboard-body">
+    
+    <!-- Top Header / Navbar -->
+    <header class="dashboard-header">
+        <div class="header-left">
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
             <div class="navbar-brand">
                 <h1>FPIIC BEML</h1>
             </div>
-            <button class="nav-toggle" id="navToggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="dashboard.html" class="nav-link active">Dashboard</a></li>
-                <li><a href="#" class="nav-link" id="logoutBtn">Logout</a></li>
-            </ul>
+            <div class="breadcrumb">
+                <span><i class="fas fa-home"></i> Dashboard</span>
+            </div>
         </div>
-    </nav>
+        <div class="header-right">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search...">
+            </div>
+            <button class="theme-toggle" id="themeToggle" title="Toggle Theme">
+                <i class="fas fa-moon"></i>
+            </button>
+            <div class="notifications" id="notificationsBtn">
+                <i class="fas fa-bell"></i>
+                <span class="badge-count">3</span>
+            </div>
+            <div class="profile-dropdown">
+                <div class="profile-trigger" id="profileTrigger">
+                    <img src="https://ui-avatars.com/api/?name=User&background=00bc9c&color=fff" alt="Profile">
+                    <span id="headerUsername">User</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="profile-menu" id="profileMenu">
+                    <a href="#profile"><i class="fas fa-user"></i> My Profile</a>
+                    <a href="#settings"><i class="fas fa-cog"></i> Settings</a>
+                    <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
 
-    <!-- Main Content -->
-    <div class="dashboard-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>Menu</h3>
+        </div>
+        <nav class="sidebar-menu">
+            <a href="#dashboard" class="sidebar-link active" data-section="dashboard">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#analytics" class="sidebar-link" data-section="analytics">
+                <i class="fas fa-chart-line"></i>
+                <span>Analytics</span>
+            </a>
+            <a href="#products" class="sidebar-link" data-section="products">
+                <i class="fas fa-box"></i>
+                <span>Products</span>
+            </a>
+            <a href="#profile" class="sidebar-link" data-section="profile">
+                <i class="fas fa-user"></i>
+                <span>My Profile</span>
+            </a>
+            <a href="#reports" class="sidebar-link" data-section="reports">
+                <i class="fas fa-file-alt"></i>
+                <span>Reports</span>
+            </a>
+            <a href="#team" class="sidebar-link" data-section="team">
+                <i class="fas fa-users"></i>
+                <span>Team</span>
+            </a>
+            <a href="#settings" class="sidebar-link" data-section="settings">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content" id="mainContent">
+        <div class="dashboard-container">
         <div class="dashboard-content">
             <!-- Welcome Section -->
             <div class="welcome-section">
@@ -104,8 +166,73 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Tables/Data Display Section -->
+            <div class="card data-display-card">
+                <h3>Session Details</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Property</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Username</td>
+                            <td id="sessionUsername">-</td>
+                        </tr>
+                        <tr>
+                            <td>Login Time</td>
+                            <td id="sessionLoginTime">-</td>
+                        </tr>
+                        <tr>
+                            <td>Authentication Type</td>
+                            <td>JWT Bearer Token</td>
+                        </tr>
+                        <tr>
+                            <td>Token Status</td>
+                            <td><span class="badge badge-success">Active</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- User Profile Extended -->
+            <div class="card profile-extended-card">
+                <h3>Employee Information</h3>
+                <div class="profile-grid">
+                    <div class="profile-item">
+                        <label>Full Name:</label>
+                        <p id="empFullName">-</p>
+                    </div>
+                    <div class="profile-item">
+                        <label>Employee ID:</label>
+                        <p id="empEmployeeId">-</p>
+                    </div>
+                    <div class="profile-item">
+                        <label>Department:</label>
+                        <p id="empDepartment">-</p>
+                    </div>
+                    <div class="profile-item">
+                        <label>Designation:</label>
+                        <p id="empDesignation">-</p>
+                    </div>
+                    <div class="profile-item">
+                        <label>BEML Unit:</label>
+                        <p id="empBemlUnit">-</p>
+                    </div>
+                    <div class="profile-item">
+                        <label>Employment Type:</label>
+                        <p id="empEmploymentType">-</p>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
+
+        </div>
+    </main>
 
     <!-- Error Modal -->
     <div class="modal" id="errorModal">

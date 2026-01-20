@@ -7,7 +7,14 @@ function showError(message) {
     const errorModal = document.getElementById('errorModal');
     const errorMessage = document.getElementById('errorMessage');
     if (errorModal && errorMessage) {
-        errorMessage.textContent = message;
+        // Ensure message is converted to string properly
+        let displayMessage = message;
+        if (typeof message === 'object' && message !== null) {
+            displayMessage = message.message || message.detail || JSON.stringify(message);
+        } else if (typeof message !== 'string') {
+            displayMessage = String(message);
+        }
+        errorMessage.textContent = displayMessage;
         errorModal.style.display = 'block';
     }
 }
@@ -19,7 +26,14 @@ function showSuccess(message) {
     const successModal = document.getElementById('successModal');
     const successMessage = document.getElementById('successMessage');
     if (successModal && successMessage) {
-        successMessage.textContent = message;
+        // Ensure message is converted to string properly
+        let displayMessage = message;
+        if (typeof message === 'object' && message !== null) {
+            displayMessage = message.message || message.detail || JSON.stringify(message);
+        } else if (typeof message !== 'string') {
+            displayMessage = String(message);
+        }
+        successMessage.textContent = displayMessage;
         successModal.style.display = 'block';
     }
 }
@@ -35,15 +49,15 @@ function showSpinner(show = true) {
 }
 
 /**
- * Login user with email and password
+ * Login user with username and password
  * Sends form-data to /auth/login endpoint
  */
-export async function login(email, password) {
+export async function login(username, password) {
     try {
         showSpinner(true);
         
         const formData = new FormData();
-        formData.append('email', email);
+        formData.append('username', username);
         formData.append('password', password);
 
         const resp = await fetch(`${API_BASE}/auth/login`, {
@@ -52,8 +66,19 @@ export async function login(email, password) {
         });
 
         if (!resp.ok) {
-            const error = await resp.json().catch(() => ({ detail: 'Login failed' }));
-            throw new Error(error.detail || 'Login failed');
+            let errorDetail = 'Login failed';
+            try {
+                const errorJson = await resp.json();
+                errorDetail = errorJson.detail || errorJson.message || JSON.stringify(errorJson);
+            } catch (e) {
+                // Response is not JSON, try text
+                try {
+                    errorDetail = await resp.text() || 'Login failed';
+                } catch (e2) {
+                    errorDetail = 'Login failed';
+                }
+            }
+            throw new Error(String(errorDetail));
         }
 
         const data = await resp.json();
@@ -64,27 +89,39 @@ export async function login(email, password) {
         return data;
     } catch (error) {
         showSpinner(false);
-        showError(error.message || 'An error occurred during login');
+        const errorMsg = error instanceof Error ? error.message : String(error);
+        showError(errorMsg || 'An error occurred during login');
         throw error;
     }
 }
 
 /**
- * Sign up a new user with email and password
+ * Sign up a new user with details
  */
-export async function signup(email, password) {
+export async function signup(email, username, employee_id, full_name, date_of_birth, gender, beml_unit, department, designation, employment_type, password) {
     try {
         showSpinner(true);
 
         const resp = await fetch(`${API_BASE}/auth/signup`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email, password })
+            body: JSON.stringify({ email, username, employee_id, full_name, date_of_birth, gender, beml_unit, department, designation, employment_type, password })
         });
 
         if (!resp.ok) {
-            const error = await resp.json().catch(() => ({ detail: 'Signup failed' }));
-            throw new Error(error.detail || 'Signup failed');
+            let errorDetail = 'Signup failed';
+            try {
+                const errorJson = await resp.json();
+                errorDetail = errorJson.detail || errorJson.message || JSON.stringify(errorJson);
+            } catch (e) {
+                // Response is not JSON, try text
+                try {
+                    errorDetail = await resp.text() || 'Signup failed';
+                } catch (e2) {
+                    errorDetail = 'Signup failed';
+                }
+            }
+            throw new Error(String(errorDetail));
         }
 
         const data = await resp.json();
@@ -92,7 +129,8 @@ export async function signup(email, password) {
         return data;
     } catch (error) {
         showSpinner(false);
-        showError(error.message || 'An error occurred during signup');
+        const errorMsg = error instanceof Error ? error.message : String(error);
+        showError(errorMsg || 'An error occurred during signup');
         throw error;
     }
 }
@@ -117,10 +155,17 @@ export async function getCurrentUser() {
                 // Token invalid, redirect to login
                 localStorage.removeItem('access_token');
                 localStorage.removeItem('token_type');
-                window.location.href = 'login.html';
+                window.location.href = 'auth.html';
                 return null;
             }
-            throw new Error('Failed to fetch user information');
+            let errorText = await resp.text().catch(() => 'Unknown error');
+            try {
+                const errorJson = JSON.parse(errorText);
+                errorText = errorJson.detail || errorText;
+            } catch (e) {
+                // Not JSON, use as is
+            }
+            throw new Error(`HTTP ${resp.status}: ${errorText}`);
         }
 
         return await resp.json();
@@ -136,7 +181,7 @@ export async function getCurrentUser() {
 export function logout() {
     localStorage.removeItem('access_token');
     localStorage.removeItem('token_type');
-    window.location.href = 'login.html';
+    window.location.href = 'auth.html';
 }
 
 /**
@@ -151,7 +196,7 @@ export function isAuthenticated() {
  */
 export function requireAuth() {
     if (!isAuthenticated()) {
-        window.location.href = 'login.html';
+        window.location.href = 'auth.html';
     }
 }
 
@@ -163,11 +208,11 @@ if (loginForm) {
     loginForm.addEventListener('submit', async (e) => {
         e.preventDefault();
 
-        const email = document.getElementById('loginEmail').value;
+        const username = document.getElementById('loginUsername').value;
         const password = document.getElementById('loginPassword').value;
 
         try {
-            await login(email, password);
+            await login(username, password);
             // Redirect to dashboard on successful login
             setTimeout(() => {
                 window.location.href = 'dashboard.html';
@@ -188,6 +233,15 @@ if (signupForm) {
         e.preventDefault();
 
         const email = document.getElementById('signupEmail').value;
+        const username = document.getElementById('signupUsername').value;
+        const employee_id = document.getElementById('signupEmployeeId').value;
+        const full_name = document.getElementById('signupFullName').value;
+        const date_of_birth = document.getElementById('signupDob').value || null;
+        const gender = document.getElementById('signupGender').value || null;
+        const beml_unit = document.getElementById('signupBemlUnit').value;
+        const department = document.getElementById('signupDepartment').value;
+        const designation = document.getElementById('signupDesignation').value;
+        const employment_type = document.getElementById('signupEmploymentType').value;
         const password = document.getElementById('signupPassword').value;
         const confirmPassword = document.getElementById('confirmPassword').value;
 
@@ -203,12 +257,36 @@ if (signupForm) {
             return;
         }
 
+        // Validate required fields
+        if (!email || !username || !employee_id || !full_name || !beml_unit || !department || !designation || !employment_type) {
+            showError('Please fill in all required fields');
+            return;
+        }
+
         try {
-            await signup(email, password);
+            await signup(email, username, employee_id, full_name, date_of_birth, gender, beml_unit, department, designation, employment_type, password);
             showSuccess('Account created successfully! Redirecting to login...');
+            
+            // Clear all signup form fields
+            signupForm.reset();
+            
             setTimeout(() => {
                 // Switch to login tab after signup
-                document.getElementById('login').click();
+                const loginRadio = document.getElementById('login');
+                if (loginRadio) {
+                    loginRadio.checked = true;
+                    loginRadio.click();
+                }
+                
+                // Also clear and focus login form
+                const loginFormEl = document.getElementById('loginFormEl');
+                if (loginFormEl) {
+                    loginFormEl.reset();
+                    const usernameField = document.getElementById('loginUsername');
+                    if (usernameField) {
+                        usernameField.focus();
+                    }
+                }
             }, 2000);
         } catch (error) {
             console.error('Signup failed:', error);

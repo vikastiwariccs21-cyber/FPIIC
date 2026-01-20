@@ -7,25 +7,31 @@ const signupLink = document.querySelector("form .signup-link a");
 const loginLink = document.querySelectorAll("form .signup-link a")[1];
 
 // Signup button click - show signup form
-signupBtn.onclick = (() => {
-    loginForm.style.marginLeft = "-50%";
-    loginText.style.marginLeft = "-50%";
-});
+if (signupBtn && loginForm && loginText) {
+    signupBtn.onclick = (() => {
+        loginForm.style.marginLeft = "-50%";
+        loginText.style.marginLeft = "-50%";
+    });
+}
 
 // Login button click - show login form
-loginBtn.onclick = (() => {
-    loginForm.style.marginLeft = "0%";
-    loginText.style.marginLeft = "0%";
-});
+if (loginBtn && loginForm && loginText) {
+    loginBtn.onclick = (() => {
+        loginForm.style.marginLeft = "0%";
+        loginText.style.marginLeft = "0%";
+    });
+}
 
 // Signup link in login form
-signupLink.onclick = (() => {
-    signupBtn.click();
-    return false;
-});
+if (signupLink && signupBtn) {
+    signupLink.onclick = (() => {
+        signupBtn.click();
+        return false;
+    });
+}
 
 // Login link in signup form
-if (loginLink) {
+if (loginLink && loginBtn) {
     loginLink.onclick = (() => {
         loginBtn.click();
         return false;

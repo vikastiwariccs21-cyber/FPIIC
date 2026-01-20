@@ -47,25 +47,25 @@ def verify_token(token: str) -> Optional[TokenData]:
     """
     try:
         payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])
-        email: str = payload.get("sub")
-        if email is None:
+        username: str = payload.get("sub")
+        if username is None:
             return None
-        return TokenData(email=email)
+        return TokenData(username=username)
     except JWTError:
         return None
 
 async def get_current_user(credentials = Depends(security)) -> str:
     """
     Dependency to extract and verify the current user from JWT token.
-    Returns the user's email if valid, raises HTTPException otherwise.
+    Returns the user's username if valid, raises HTTPException otherwise.
     """
     token = credentials.credentials
     token_data = verify_token(token)
     
-    if token_data is None or token_data.email is None:
+    if token_data is None or token_data.username is None:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid authentication credentials",
             headers={"WWW-Authenticate": "Bearer"},
         )
-    return token_data.email
+    return token_data.username

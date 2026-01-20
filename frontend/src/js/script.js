@@ -6,53 +6,62 @@ const navMenu = document.getElementById('navMenu');
 const navLinks = document.querySelectorAll('.nav-link');
 
 // Toggle mobile menu
-navToggle.addEventListener('click', () => {
-    navMenu.classList.toggle('active');
-    
-    // Animate hamburger icon
-    const spans = navToggle.querySelectorAll('span');
-    if (navMenu.classList.contains('active')) {
-        spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
-        spans[1].style.opacity = '0';
-        spans[2].style.transform = 'rotate(-45deg) translate(7px, -6px)';
-    } else {
-        spans[0].style.transform = 'none';
-        spans[1].style.opacity = '1';
-        spans[2].style.transform = 'none';
-    }
-});
-
-// Close mobile menu when clicking on a link
-navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-        navMenu.classList.remove('active');
+if (navToggle && navMenu) {
+    navToggle.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+        
+        // Animate hamburger icon
         const spans = navToggle.querySelectorAll('span');
-        spans[0].style.transform = 'none';
-        spans[1].style.opacity = '1';
-        spans[2].style.transform = 'none';
+        if (navMenu.classList.contains('active')) {
+            spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+            spans[1].style.opacity = '0';
+            spans[2].style.transform = 'rotate(-45deg) translate(7px, -6px)';
+        } else {
+            spans[0].style.transform = 'none';
+            spans[1].style.opacity = '1';
+            spans[2].style.transform = 'none';
+        }
     });
-});
-
-// ========================================
-// TYPEWRITER EFFECT
-// ========================================
-const typewriterElement = document.getElementById('typewriter');
-const text = 'FPIIC Engineers – BEML Limited';
-let index = 0;
-
-function typeWriter() {
-    if (index < text.length) {
-        typewriterElement.textContent += text.charAt(index);
-        index++;
-        setTimeout(typeWriter, 100);
-    } else {
-        // Remove cursor after typing is complete
-        setTimeout(() => {
-            typewriterElement.classList.add('typing-complete');
-        }, 500);
-    }
 }
 
+// Close mobile menu when clicking on a link
+if (navMenu) {
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            navMenu.classList.remove('active');
+            if (navToggle) {
+                const spans = navToggle.querySelectorAll('span');
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            }
+        });
+    });
+}
+
+
+if (typewriterElement) {
+    const text = 'FPIIC Engineers – BEML Limited';
+    let index = 0;
+
+    function typeWriter() {
+        if (index < text.length) {
+            typewriterElement.textContent += text.charAt(index);
+            index++;
+            setTimeout(typeWriter, 100);
+        } else {
+            // Remove cursor after typing is complete
+            setTimeout(() => {
+                typewriterElement.classList.add('typing-complete');
+            }, 500);
+        }
+    }
+
+    // Start typewriter effect when page loads
+    window.addEventListener('load', () => {
+        setTimeout(typeWriter, 500);
+    });
+}
 // Start typewriter effect when page loads
 window.addEventListener('load', () => {
     setTimeout(typeWriter, 500);
@@ -91,7 +100,13 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 let lastScroll = 0;
 const nav = document.querySelector('.nav');
 
+if (!nav) {
+    console.warn('Nav element not found');
+}
+
 window.addEventListener('scroll', () => {
+    if (!nav) return;
+    
     const currentScroll = window.pageYOffset;
     
     if (currentScroll <= 0) {
@@ -110,11 +125,16 @@ const modal = document.getElementById('login');
 const modalClose = document.querySelector('.modal-close');
 
 function openModal() {
+    if (!modal) {
+        console.warn('Modal element not found');
+        return;
+    }
     modal.classList.add('active');
     document.body.style.overflow = 'hidden';
 }
 
 function closeModal() {
+    if (!modal) return;
     modal.classList.remove('active');
     document.body.style.overflow = 'auto';
 }
@@ -125,15 +145,17 @@ if (modalClose) {
 }
 
 // Close modal when clicking outside
-modal.addEventListener('click', (e) => {
-    if (e.target === modal) {
-        closeModal();
-    }
-});
+if (modal) {
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            closeModal();
+        }
+    });
+}
 
 // Close modal with ESC key
 document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('active')) {
+    if (e.key === 'Escape' && modal && modal.classList.contains('active')) {
         closeModal();
     }
 });

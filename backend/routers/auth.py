@@ -19,16 +19,30 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 @router.post("/signup", response_model=User)
 def signup(user: UserCreate, db: Session = Depends(get_db)):
     """
-    Create a new user. Expects JSON with 'email' and 'password'.
+    Create a new user. Expects JSON with user details.
     """
-    existing_user = db.query(DBUser).filter(DBUser.email == user.email).first()
+    existing_user = db.query(DBUser).filter(
+        (DBUser.email == user.email) | (DBUser.username == user.username) | (DBUser.employee_id == user.employee_id)
+    ).first()
     if existing_user:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Email already registered"
+            detail="Email, username, or employee ID already registered"
         )
     hashed_pwd = get_password_hash(user.password)
-    db_user = DBUser(email=user.email, hashed_password=hashed_pwd)
+    db_user = DBUser(
+        email=user.email,
+        username=user.username,
+        hashed_password=hashed_pwd,
+        employee_id=user.employee_id,
+        full_name=user.full_name,
+        date_of_birth=user.date_of_birth,
+        gender=user.gender,
+        beml_unit=user.beml_unit,
+        department=user.department,
+        designation=user.designation,
+        employment_type=user.employment_type
+    )
     db.add(db_user)
     db.commit()
     db.refresh(db_user)
@@ -36,19 +50,19 @@ def signup(user: UserCreate, db: Session = Depends(get_db)):
 
 @router.post("/login", response_model=Token)
 def login(
-    email: str = Form(...),
+    username: str = Form(...),
     password: str = Form(...),
     db: Session = Depends(get_db)
 ):
     """
-    Login with email and password as form data.
+    Login with username and password as form data.
     Returns a JWT access token if credentials are valid.
     """
-    user = db.query(DBUser).filter(DBUser.email == email).first()
+    user = db.query(DBUser).filter(DBUser.username == username).first()
     if not user or not verify_password(password, user.hashed_password):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid email or password",
+            detail="Invalid username or password",
             headers={"WWW-Authenticate": "Bearer"},
         )
     if not user.is_active:
@@ -56,20 +70,23 @@ def login(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="User account is inactive"
         )
-    # Create token with email as subject
-    access_token = create_access_token(data={"sub": user.email})
+    # Increment login count
+    user.login_count += 1
+    db.commit()
+    # Create token with username as subject
+    access_token = create_access_token(data={"sub": user.username})
     return {"access_token": access_token, "token_type": "bearer"}
 
 @router.get("/me", response_model=User)
 def get_current_user_info(
-    current_user_email: str = Depends(get_current_user),
+    current_username: str = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
     """
     Get current authenticated user's information.
     Requires valid JWT token in Authorization header.
     """
-    user = db.query(DBUser).filter(DBUser.email == current_user_email).first()
+    user = db.query(DBUser).filter(DBUser.username == current_username).first()
     if not user:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -78,9 +95,9 @@ def get_current_user_info(
     return user
 
 @router.post("/logout")
-def logout(current_user_email: str = Depends(get_current_user)):
+def logout(current_username: str = Depends(get_current_user)):
     """
     Logout endpoint. Token invalidation is handled client-side by removing token from localStorage.
     This endpoint verifies the token is still valid before logout.
     """
-    return {"message": f"User {current_user_email} logged out successfully"}
+    return {"message": f"User {current_username} logged out successfully"}
